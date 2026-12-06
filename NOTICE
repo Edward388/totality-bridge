@@ -1,0 +1,9 @@
+totality-bridge
+Copyright 2026 Yoonsu Lee and contributors
+
+This repository connects the number systems of the dependency chain of The Totality Theorem
+(https://yoonsulee.org) with those of Mathlib. chain/ holds read-only copies of the chain's Lean
+files that the bridge imports (refreshed by tools/sync_chain.py, unchanged); Bridge/ holds the
+correspondences and the transferred theorems.
+
+All files of this repository are licensed under the Apache License, Version 2.0 (see LICENSE).

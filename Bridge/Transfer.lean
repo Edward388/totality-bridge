@@ -1,0 +1,46 @@
+/-
+  Bridge/Transfer.lean — Mathlib theorems moved to the chain's number systems through the
+  correspondences of Bridge.Real and Bridge.Complex. Each is stated in the form "C → X":
+  C = `Classical3` (the principles Mathlib's proofs rest on; AXIOM_SOURCES AS-LEM, AS-AC, AS-PE,
+  AS-QUOT), X = a statement about the chain's own reals / complex numbers only.
+
+    sqrt_exists      every nonnegative chain real has a nonnegative chain square root (Real.sqrt)
+    cx_sqrt_exists   every chain complex number has a chain square root (ℂ algebraically closed)
+-/
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Bridge.Complex
+import Bridge.Principles
+
+namespace Bridge
+open LibRat LibCReal LibCxReal LibCRealOrd
+
+/-- [bridged] Square roots of the chain's nonnegative reals (from Mathlib's `Real.sqrt`).
+The statement mentions only chain notions (NonNeg, ≈, realQ.mul).
+principle: AXIOM_SOURCES#AS-LEM, AXIOM_SOURCES#AS-AC, AXIOM_SOURCES#AS-PE, AXIOM_SOURCES#AS-QUOT -/
+theorem sqrt_exists (_ : Classical3) (x : CRQ) (hx : NonNeg ratR ratPos x) :
+    ∃ y : CRQ, NonNeg ratR ratPos y ∧ realQ.eqv (realQ.mul y y) x := by
+  have h0 := (nonneg_iff x).1 hx
+  obtain ⟨y, hy⟩ := toReal_surj (Real.sqrt (toReal x))
+  refine ⟨y, (nonneg_iff y).2 (hy ▸ Real.sqrt_nonneg _), (eqv_iff _ _).2 ?_⟩
+  rw [toReal_mul, hy, Real.mul_self_sqrt h0]
+
+/-- [bridged] Square roots of the chain's complex numbers (ℂ is algebraically closed).
+principle: AXIOM_SOURCES#AS-LEM, AXIOM_SOURCES#AS-AC, AXIOM_SOURCES#AS-PE, AXIOM_SOURCES#AS-QUOT -/
+theorem cx_sqrt_exists (_ : Classical3) (z : CXQ) : ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) z := by
+  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (toCx z) (n := 2) (by norm_num)
+  obtain ⟨w, hw⟩ := toCx_surj c
+  refine ⟨w, (cx_eqv_iff _ _).2 ?_⟩
+  rw [toCx_mul, hw, ← hc, sq]
+
+/-- [bridged] Example of use: with the classical principles supplied by Lean's axioms. -/
+theorem sqrt_two_chain : ∃ y : CRQ, NonNeg ratR ratPos y ∧
+    realQ.eqv (realQ.mul y y) (realQ.add realQ.one realQ.one) := by
+  apply sqrt_exists classical3
+  rw [nonneg_iff, toReal_add, toReal_one]; norm_num
+
+end Bridge
+
+#print axioms Bridge.sqrt_exists
+#print axioms Bridge.cx_sqrt_exists
+#print axioms Bridge.sqrt_two_chain
