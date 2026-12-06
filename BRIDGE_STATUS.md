@@ -17,8 +17,8 @@ fails if a tag disagrees with it.
 | kind | where | theorems |
 |---|---|---|
 | bridged | Bridge/ (proof goes through Mathlib) | 48 |
-| native | Bridge/ (no axioms) | 9 |
-| native | chain/ (copies of the chain modules used here) | 402 |
+| native | Bridge/ (no axioms) | 10 |
+| native | chain/ (copies of the chain modules used here) | 403 |
 
 | file | theorem | tag | axioms |
 |---|---|---|---|
@@ -79,6 +79,7 @@ fails if a tag disagrees with it.
 | Bridge/Transfer.lean | `Bridge.rat_sqrt_native` | native | none |
 | Bridge/Transfer.lean | `Bridge.sqrt_exists_native` | native | none |
 | Bridge/Transfer.lean | `Bridge.cx_sqrt_q_native` | native | none |
+| Bridge/Transfer.lean | `Bridge.cx_sqrt_approx_native` | native | none |
 <!-- /COUNTS -->
 
 ## Order for replacing bridged theorems with native ones

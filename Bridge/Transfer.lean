@@ -14,6 +14,7 @@ import Bridge.Principles
 import lib.RatSqrt
 import lib.CRSqrt
 import lib.CxSqrtQ
+import lib.CxSqrtApprox
 
 namespace Bridge
 open LibRat LibCReal LibCxReal LibCRealOrd
@@ -68,6 +69,13 @@ theorem cx_sqrt_q_native (a : CRQ) (b : Q) :
     ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) (a, ofR ratR ratPos b) :=
   LibCxSqrtQ.cx_sqrt_q a b
 
+/-- [native] Approximate square roots of every chain complex number (lib/CxSqrtApprox): exact real
+part, imaginary part within any e > 0; the native step toward `cx_sqrt_exists` for general z. -/
+theorem cx_sqrt_approx_native (z : CXQ) (e : Q) (he : LibCauchy.PosE ratR ratPos e) :
+    ∃ w : CXQ, realQ.eqv (complexQ.mul w w).1 z.1 ∧
+      ∃ N, ∀ n, N ≤ n → LibCauchy.Close ratR ratPos e ((complexQ.mul w w).2.1 n) (z.2.1 n) :=
+  LibCxSqrtApprox.cx_sqrt_approx z e he
+
 end Bridge
 
 #print axioms Bridge.sqrt_exists
@@ -77,3 +85,4 @@ end Bridge
 #print axioms Bridge.rat_sqrt_native
 #print axioms Bridge.sqrt_exists_native
 #print axioms Bridge.cx_sqrt_q_native
+#print axioms Bridge.cx_sqrt_approx_native
