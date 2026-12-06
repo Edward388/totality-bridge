@@ -12,6 +12,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Bridge.Complex
 import Bridge.Principles
 import lib.RatSqrt
+import lib.CRSqrt
 
 namespace Bridge
 open LibRat LibCReal LibCxReal LibCRealOrd
@@ -52,6 +53,13 @@ theorem rat_sqrt_native (a : Q) (ha : ratPos.nn a) :
     ∃ y : CRQ, NonNeg ratR ratPos y ∧ realQ.eqv (realQ.mul y y) (ofR ratR ratPos a) :=
   LibRatSqrt.rat_sqrt a ha
 
+/-- [native] Square roots of the chain's nonnegative reals, proved in the chain itself (lib/CRSqrt:
+the diagonal of bisection square roots of max(x_n, 0)): the native replacement of `sqrt_exists`;
+same conclusion, no hypothesis C, no axioms. -/
+theorem sqrt_exists_native (x : CRQ) (hx : NonNeg ratR ratPos x) :
+    ∃ y : CRQ, NonNeg ratR ratPos y ∧ realQ.eqv (realQ.mul y y) x :=
+  LibCRSqrt.cr_sqrt x hx
+
 end Bridge
 
 #print axioms Bridge.sqrt_exists
@@ -59,3 +67,4 @@ end Bridge
 #print axioms Bridge.sqrt_two_chain
 #print axioms Bridge.sqrt_two_native
 #print axioms Bridge.rat_sqrt_native
+#print axioms Bridge.sqrt_exists_native

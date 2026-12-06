@@ -48,7 +48,15 @@ def main():
         dst = os.path.join(ROOT, 'chain', m.replace('.', '/') + '.lean')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(src_of(m), dst)
-    print(len(seen), 'chain modules copied')
+    # keep the Chain library of lakefile.toml in step with the root modules copied
+    roots = sorted(m for m in seen if not m.startswith('lib.'))
+    lf = os.path.join(ROOT, 'lakefile.toml')
+    txt = open(lf, encoding='utf-8').read()
+    q = ', '.join('"%s"' % r for r in roots)
+    txt = re.sub(r'(name = "Chain"\nsrcDir = "chain"\n)roots = \[[^\]]*\]\nglobs = \[[^\]]*\]',
+                 lambda m: m.group(1) + 'roots = [%s]\nglobs = [%s, "lib.+"]' % (q, q), txt)
+    open(lf, 'w', encoding='utf-8').write(txt)
+    print(len(seen), 'chain modules copied; root modules:', ', '.join(roots))
 
 
 if __name__ == '__main__':

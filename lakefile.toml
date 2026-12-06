@@ -14,8 +14,8 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "Chain"
 srcDir = "chain"
-roots = ["FTAChain", "DetChain"]
-globs = ["FTAChain", "DetChain", "lib.+"]
+roots = ["DetChain", "FTAChain", "YMChain"]
+globs = ["DetChain", "FTAChain", "YMChain", "lib.+"]
 
 [[lean_lib]]
 name = "Bridge"
