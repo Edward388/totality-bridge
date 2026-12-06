@@ -11,6 +11,7 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Bridge.Complex
 import Bridge.Principles
+import lib.RatSqrt
 
 namespace Bridge
 open LibRat LibCReal LibCxReal LibCRealOrd
@@ -39,8 +40,22 @@ theorem sqrt_two_chain : ∃ y : CRQ, NonNeg ratR ratPos y ∧
   apply sqrt_exists classical3
   rw [nonneg_iff, toReal_add, toReal_one]; norm_num
 
+/-- [native] √2 as a chain real, proved in the chain itself (lib/RatSqrt, bisection): the native
+replacement of `sqrt_two_chain`; same statement, no hypothesis, no axioms. -/
+theorem sqrt_two_native : ∃ y : CRQ, NonNeg ratR ratPos y ∧
+    realQ.eqv (realQ.mul y y) (realQ.add realQ.one realQ.one) :=
+  LibRatSqrt.sqrt_two
+
+/-- [native] Square roots of nonnegative rationals, proved in the chain (lib/RatSqrt): the native
+replacement of `sqrt_exists` on rational inputs. -/
+theorem rat_sqrt_native (a : Q) (ha : ratPos.nn a) :
+    ∃ y : CRQ, NonNeg ratR ratPos y ∧ realQ.eqv (realQ.mul y y) (ofR ratR ratPos a) :=
+  LibRatSqrt.rat_sqrt a ha
+
 end Bridge
 
 #print axioms Bridge.sqrt_exists
 #print axioms Bridge.cx_sqrt_exists
 #print axioms Bridge.sqrt_two_chain
+#print axioms Bridge.sqrt_two_native
+#print axioms Bridge.rat_sqrt_native

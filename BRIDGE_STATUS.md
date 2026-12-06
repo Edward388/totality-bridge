@@ -17,8 +17,8 @@ fails if a tag disagrees with it.
 | kind | where | theorems |
 |---|---|---|
 | bridged | Bridge/ (proof goes through Mathlib) | 48 |
-| native | Bridge/ (no axioms) | 5 |
-| native | chain/ (copies of the chain modules used here) | 171 |
+| native | Bridge/ (no axioms) | 7 |
+| native | chain/ (copies of the chain modules used here) | 242 |
 
 | file | theorem | tag | axioms |
 |---|---|---|---|
@@ -75,6 +75,8 @@ fails if a tag disagrees with it.
 | Bridge/Transfer.lean | `Bridge.sqrt_exists` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.cx_sqrt_exists` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_two_chain` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Transfer.lean | `Bridge.sqrt_two_native` | native | none |
+| Bridge/Transfer.lean | `Bridge.rat_sqrt_native` | native | none |
 <!-- /COUNTS -->
 
 ## Order for replacing bridged theorems with native ones
@@ -87,6 +89,6 @@ chain's windows would use come first.
 
 | # | bridged theorem (X) | open items that would use it | native route |
 |---|---|---|---|
-| 1 | `sqrt_exists` (square root of a nonnegative chain real) | window 4 G3076–G3077 (π/2 as a chain real, cos² + sin² = 1 in the limit: norms √(x² + y²)); window 3 G35b (CxRing, \|u\| = 1 on SU(2)); window 1 P1i-b (b4) (f(r) = c·r^μ on positive Cauchy reals) | bisection with explicit modulus on [0, 1 + x] (lib/IVTBound `ivt_root`, lib/CsRootApprox pattern), y_n² − x → 0 by `CsTailBound`-style tails; NonNeg (not RPos) input handled by the monotone square on rationals |
-| 2 | `sqrt_two_chain` (√2 as a chain real) | follows from 1; used as a test value | special case of 1 (or Newton's iteration on ℚ with the explicit error 1/2^n) |
+| 1 | `sqrt_exists` (square root of a nonnegative chain real; **rational inputs done**: native `rat_sqrt_native` = chain `LibRatSqrt.rat_sqrt`) | window 4 G3076–G3077 (π/2 as a chain real, cos² + sin² = 1 in the limit: norms √(x² + y²)); window 3 G35b (CxRing, \|u\| = 1 on SU(2)); window 1 P1i-b (b4) (f(r) = c·r^μ on positive Cauchy reals) | bisection with explicit modulus on [0, 1 + x] (lib/IVTBound `ivt_root`, lib/CsRootApprox pattern), y_n² − x → 0 by `CsTailBound`-style tails; NonNeg (not RPos) input handled by the monotone square on rationals |
+| 2 | `sqrt_two_chain` (√2 as a chain real) | follows from 1; used as a test value | **done**: native `sqrt_two_native` = chain `LibRatSqrt.sqrt_two` (2026-12-06) |
 | 3 | `cx_sqrt_exists` (square roots of chain complex numbers) | window 3 G35b (eigenvalues of SU(2) matrices: roots of t² − tr·t + 1), window 1 P2' (complex roots of x³ − x − 1 numerically) | from 1: w = (√((|z| + a)/2), sgn(b)·√((|z| − a)/2)); the sign of b needs a case split that is not decidable on Cauchy reals: split into the approximate form (∀ e > 0, ∃ w, \|w² − z\| ≤ e) first, then the exact one |
