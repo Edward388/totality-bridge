@@ -1,4 +1,4 @@
-# totality-bridge
+# Totality-bridge
 
 The dependency chain of The Totality Theorem is written in Lean 4 core only: its library
 (`lib_shared`, here in `chain/`) never imports Mathlib, and its theorems use no axioms.
