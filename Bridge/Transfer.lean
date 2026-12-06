@@ -13,6 +13,7 @@ import Bridge.Complex
 import Bridge.Principles
 import lib.RatSqrt
 import lib.CRSqrt
+import lib.CxSqrtQ
 
 namespace Bridge
 open LibRat LibCReal LibCxReal LibCRealOrd
@@ -60,6 +61,13 @@ theorem sqrt_exists_native (x : CRQ) (hx : NonNeg ratR ratPos x) :
     ∃ y : CRQ, NonNeg ratR ratPos y ∧ realQ.eqv (realQ.mul y y) x :=
   LibCRSqrt.cr_sqrt x hx
 
+/-- [native] Square roots of chain complex numbers a + b i with b rational, proved in the chain
+(lib/CxSqrtQ: w = (√((r + a)/2), ±√((r − a)/2)), r = √(a² + b²), the sign of b decided on ℚ):
+the native replacement of `cx_sqrt_exists` on this class; no hypothesis, no axioms. -/
+theorem cx_sqrt_q_native (a : CRQ) (b : Q) :
+    ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) (a, ofR ratR ratPos b) :=
+  LibCxSqrtQ.cx_sqrt_q a b
+
 end Bridge
 
 #print axioms Bridge.sqrt_exists
@@ -68,3 +76,4 @@ end Bridge
 #print axioms Bridge.sqrt_two_native
 #print axioms Bridge.rat_sqrt_native
 #print axioms Bridge.sqrt_exists_native
+#print axioms Bridge.cx_sqrt_q_native
