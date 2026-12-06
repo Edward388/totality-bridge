@@ -5,6 +5,8 @@ Runs `lake env lean` on every Bridge/*.lean file and every chain/ file it uses, 
 `#print axioms` lines, and compares them with the docstring tag of each Bridge theorem:
   [native]   must print "does not depend on any axioms"
   [bridged]  must depend on axioms (Mathlib's proofs)
+  [bridged-reference]  depends on axioms; a Mathlib proof kept only to cross-check a native theorem
+  (a [native] docstring containing "Formerly bridged" counts as converted bridged -> native)
 Writes the counts into BRIDGE_STATUS.md between the COUNTS markers. Exit code 1 on a mismatch.
 """
 import os, re, subprocess, sys
@@ -28,8 +30,8 @@ def axioms_of(path):
 def tags_of(path):
     src = open(os.path.join(ROOT, path), encoding='utf-8').read()
     tags = {}
-    for m in re.finditer(r'/--\s*\[(native|bridged)\](?:(?!-/).)*?-/\s*theorem\s+(\S+)', src, re.S):
-        tags['Bridge.' + m.group(2)] = m.group(1)
+    for m in re.finditer(r'/--\s*\[(native|bridged-reference|bridged)\]((?:(?!-/).)*?)-/\s*theorem\s+(\S+)', src, re.S):
+        tags['Bridge.' + m.group(3)] = (m.group(1), 'Formerly bridged' in m.group(2))
     return tags
 
 
@@ -40,23 +42,27 @@ def main():
         chain += [os.path.relpath(os.path.join(d, f), ROOT) for f in fs if f.endswith('.lean')]
     bad = []
     rows = []
-    nb = nn = 0
+    nb = nn = nr = nc = 0
     for f in bridge:
         ax, tg = axioms_of(f), tags_of(f)
-        for name, tag in tg.items():
+        for name, (tag, conv) in tg.items():
             if name not in ax:
                 bad.append(f'{name}: no #print axioms line'); continue
             real = 'native' if not ax[name] else 'bridged'
-            if real != tag:
+            if real != tag.replace('-reference', ''):
                 bad.append(f'{name}: tagged {tag}, axioms say {real}')
             if real == 'native':
                 nn += 1
+                nc += conv
+                real = 'native (formerly bridged)' if conv else 'native'
+            elif tag == 'bridged-reference':
+                nr += 1; real = tag
             else:
                 nb += 1
             rows.append((f, name, real, ', '.join(ax[name])))
         for name in ax:
             if name not in tg:
-                bad.append(f'{name}: #print axioms but no [native]/[bridged] tag')
+                bad.append(f'{name}: #print axioms but no [native]/[bridged]/[bridged-reference] tag')
     chain_native = chain_ax = 0
     for f in sorted(chain):
         for name, a in axioms_of(f).items():
@@ -67,7 +73,9 @@ def main():
     lines = ['<!-- COUNTS (tools/status.py) -->',
              '| kind | where | theorems |', '|---|---|---|',
              f'| bridged | Bridge/ (proof goes through Mathlib) | {nb} |',
+             f'| bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | {nr} |',
              f'| native | Bridge/ (no axioms) | {nn} |',
+             f'| of which converted bridged -> native | Bridge/ | {nc} |',
              f'| native | chain/ (copies of the chain modules used here) | {chain_native} |']
     if chain_ax:
         lines.append(f'| (error) | chain/ theorems with axioms | {chain_ax} |')
@@ -78,7 +86,7 @@ def main():
     s = open(p, encoding='utf-8').read()
     s = re.sub(r'<!-- COUNTS.*?<!-- /COUNTS -->', '\n'.join(lines), s, flags=re.S)
     open(p, 'w', encoding='utf-8').write(s)
-    print(f'bridged {nb}, native {nn} (Bridge/), native {chain_native} (chain/)')
+    print(f'bridged {nb}, bridged-reference {nr}, native {nn} (converted {nc}) (Bridge/), native {chain_native} (chain/)')
     for b in bad:
         print('MISMATCH', b)
     sys.exit(1 if bad or chain_ax else 0)
