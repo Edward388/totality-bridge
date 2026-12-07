@@ -7,6 +7,7 @@
     sqrt_exists      every nonnegative chain real has a nonnegative chain square root
                      (native since 2026-12-06; Mathlib proof kept as sqrt_exists_mathlib, [bridged-reference])
     cx_sqrt_exists   every chain complex number has a chain square root (ℂ algebraically closed)
+                     (native since 2026-12-06; Mathlib proof kept as cx_sqrt_exists_mathlib, [bridged-reference])
 -/
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -17,6 +18,7 @@ import lib.CRSqrt
 import lib.CxSqrtQ
 import lib.CxSqrtApprox
 import lib.SqrtData
+import lib.CxSqrtExact
 
 namespace Bridge
 open LibRat LibCReal LibCxReal LibCRealOrd
@@ -32,9 +34,11 @@ theorem sqrt_exists_mathlib (_ : Classical3) (x : CRQ) (hx : NonNeg ratR ratPos 
   refine ⟨y, (nonneg_iff y).2 (hy ▸ Real.sqrt_nonneg _), (eqv_iff _ _).2 ?_⟩
   rw [toReal_mul, hy, Real.mul_self_sqrt h0]
 
-/-- [bridged] Square roots of the chain's complex numbers (ℂ is algebraically closed).
+/-- [bridged-reference] Square roots of the chain's complex numbers (ℂ is algebraically closed),
+through Mathlib. Kept as a cross-check of the native `cx_sqrt_exists` (same conclusion).
+native: cx_sqrt_exists
 principle: AXIOM_SOURCES#AS-LEM, AXIOM_SOURCES#AS-AC, AXIOM_SOURCES#AS-PE, AXIOM_SOURCES#AS-QUOT -/
-theorem cx_sqrt_exists (_ : Classical3) (z : CXQ) : ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) z := by
+theorem cx_sqrt_exists_mathlib (_ : Classical3) (z : CXQ) : ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) z := by
   obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (toCx z) (n := 2) (by norm_num)
   obtain ⟨w, hw⟩ := toCx_surj c
   refine ⟨w, (cx_eqv_iff _ _).2 ?_⟩
@@ -81,6 +85,14 @@ theorem cx_sqrt_approx_native (z : CXQ) (e : Q) (he : LibCauchy.PosE ratR ratPos
       ∃ N, ∀ n, N ≤ n → LibCauchy.Close ratR ratPos e ((complexQ.mul w w).2.1 n) (z.2.1 n) :=
   LibCxSqrtApprox.cx_sqrt_approx z e he
 
+/-- [native] Square roots of every chain complex number, proved in the chain itself
+(lib/CxSqrtExact: rational approximations w_n of the component sequences, the branch ±w_n nearer
+to w_{n-1} chosen on ℚ, Cauchy by lib/CxBranch3, error → 0 by lib/CxRatErr2); no hypothesis C,
+no axioms. (Formerly bridged as `Classical3 → X`; the Mathlib proof is kept as
+`cx_sqrt_exists_mathlib`.) -/
+theorem cx_sqrt_exists (z : CXQ) : ∃ w : CXQ, complexQ.eqv (complexQ.mul w w) z :=
+  LibCxSqrtExact.cx_sqrt z
+
 /-- [native] The native and the Mathlib square roots agree: any two nonnegative chain square roots
 of x are ≈ (lib/SqUniq). In particular the roots given by `sqrt_exists` and `sqrt_exists_mathlib`. -/
 theorem sqrt_roots_agree (x y₁ y₂ : CRQ) (h₁ : NonNeg ratR ratPos y₁) (h₂ : NonNeg ratR ratPos y₂)
@@ -104,6 +116,7 @@ end Bridge
 
 #print axioms Bridge.sqrt_exists_mathlib
 #print axioms Bridge.sqrt_exists
+#print axioms Bridge.cx_sqrt_exists_mathlib
 #print axioms Bridge.cx_sqrt_exists
 #print axioms Bridge.sqrt_two_mathlib
 #print axioms Bridge.sqrt_two_chain

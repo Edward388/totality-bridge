@@ -24,8 +24,9 @@ This repository imports **both** the chain and [Mathlib](https://github.com/lean
    choice, propositional extensionality, quotients). Where the chain derives each principle is
    recorded in [AXIOM_SOURCES.md](AXIOM_SOURCES.md) (entries AS-LEM, AS-AC, AS-PE, AS-QUOT), and each
    such theorem's docstring names those entries. Examples (`Bridge/Transfer.lean`):
-   `sqrt_exists` (square roots of nonnegative chain reals, from `Real.sqrt`) and `cx_sqrt_exists`
-   (square roots of chain complex numbers, from ℂ algebraically closed).
+   `sqrt_exists_mathlib` (square roots of nonnegative chain reals, from `Real.sqrt`) and
+   `cx_sqrt_exists_mathlib` (square roots of chain complex numbers, from ℂ algebraically closed);
+   both statements are now also proved natively in the chain (`sqrt_exists`, `cx_sqrt_exists`).
 
 Every theorem is tagged **native** (no axioms) or **bridged** (through Mathlib); the counts and the
 order in which bridged theorems are to be replaced by native ones are in

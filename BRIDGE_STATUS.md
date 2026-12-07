@@ -18,11 +18,11 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 <!-- COUNTS (tools/status.py) -->
 | kind | where | theorems |
 |---|---|---|
-| bridged | Bridge/ (proof goes through Mathlib) | 46 |
-| bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 4 |
-| native | Bridge/ (no axioms) | 11 |
-| of which converted bridged -> native | Bridge/ | 2 |
-| native | chain/ (copies of the chain modules used here) | 407 |
+| bridged | Bridge/ (proof goes through Mathlib) | 45 |
+| bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
+| native | Bridge/ (no axioms) | 12 |
+| of which converted bridged -> native | Bridge/ | 3 |
+| native | chain/ (copies of the chain modules used here) | 579 |
 
 | file | theorem | tag | axioms |
 |---|---|---|---|
@@ -77,13 +77,14 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/Real.lean | `Bridge.toRealQ_bij` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.real_corr` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_exists_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
-| Bridge/Transfer.lean | `Bridge.cx_sqrt_exists` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Transfer.lean | `Bridge.cx_sqrt_exists_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_two_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_two_chain` | native (formerly bridged) | none |
 | Bridge/Transfer.lean | `Bridge.rat_sqrt_native` | native | none |
 | Bridge/Transfer.lean | `Bridge.sqrt_exists` | native (formerly bridged) | none |
 | Bridge/Transfer.lean | `Bridge.cx_sqrt_q_native` | native | none |
 | Bridge/Transfer.lean | `Bridge.cx_sqrt_approx_native` | native | none |
+| Bridge/Transfer.lean | `Bridge.cx_sqrt_exists` | native (formerly bridged) | none |
 | Bridge/Transfer.lean | `Bridge.sqrt_roots_agree` | native | none |
 | Bridge/Transfer.lean | `Bridge.sqrt_root_eq_real_sqrt` | bridged-reference | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.crSqrt_eq_real_sqrt` | bridged-reference | propext, Classical.choice, Quot.sound |
@@ -101,4 +102,4 @@ chain's windows would use come first.
 |---|---|---|---|
 | 1 | `sqrt_exists` (square root of a nonnegative chain real) — **done, switched**: `sqrt_exists` is now native (= chain `LibCRSqrt.cr_sqrt`, 2026-12-06; rational inputs: `rat_sqrt_native`). Agreement checked: `sqrt_roots_agree` (native: any two nonnegative roots are ≈) and `sqrt_root_eq_real_sqrt` / `crSqrt_eq_real_sqrt` (the chain root maps to `Real.sqrt`). The Mathlib proof stays as `sqrt_exists_mathlib` [bridged-reference] | window 4 G3076–G3077 (π/2 as a chain real, cos² + sin² = 1 in the limit: norms √(x² + y²)); window 3 G35b (CxRing, \|u\| = 1 on SU(2)); window 1 P1i-b (b4) (f(r) = c·r^μ on positive Cauchy reals) | bisection with explicit modulus on [0, 1 + x] (lib/IVTBound `ivt_root`, lib/CsRootApprox pattern), y_n² − x → 0 by `CsTailBound`-style tails; NonNeg (not RPos) input handled by the monotone square on rationals |
 | 2 | `sqrt_two_chain` (√2 as a chain real) | follows from 1; used as a test value | **done, switched**: `sqrt_two_chain` is now native (= chain `LibRatSqrt.sqrt_two`, 2026-12-06); Mathlib proof kept as `sqrt_two_mathlib` [bridged-reference] |
-| 3 | `cx_sqrt_exists` (square roots of chain complex numbers) — **partly done**: native `cx_sqrt_q_native` (imaginary part rational) = chain `LibCxSqrtQ.cx_sqrt_q` (2026-12-06); general z open (chain TODO G3080c4: rational approximations with branch tracking; the chain has no choice principle, so the root is built from the component sequences directly). Note: window 3's SU(2) eigenvalues need only real square roots (discriminant tr² − 4 ≤ 0), already native via `sqrt_exists`; approximate roots for every z: native `cx_sqrt_approx_native` | window 3 G35b (eigenvalues of SU(2) matrices: roots of t² − tr·t + 1), window 1 P2' (complex roots of x³ − x − 1 numerically) | from 1: w = (√((|z| + a)/2), sgn(b)·√((|z| − a)/2)); the sign of b needs a case split that is not decidable on Cauchy reals: split into the approximate form (∀ e > 0, ∃ w, \|w² − z\| ≤ e) first, then the exact one |
+| 3 | `cx_sqrt_exists` (square roots of chain complex numbers) — **done, switched**: `cx_sqrt_exists` is now native (= chain `LibCxSqrtExact.cx_sqrt`, 2026-12-06: rational approximations of the component sequences, branch ±w_n nearer to w_{n−1} chosen on ℚ, Cauchy by `LibCxBranch3.branch_cauchy`, error → 0 by `LibCxRatErr2`); Mathlib proof kept as `cx_sqrt_exists_mathlib` [bridged-reference]. Earlier steps: `cx_sqrt_q_native` (imaginary part rational), `cx_sqrt_approx_native` | window 3 G35b (eigenvalues of SU(2) matrices: roots of t² − tr·t + 1), window 1 P2' (complex roots of x³ − x − 1 numerically) | the case split on the sign of b (not decidable on Cauchy reals) is avoided by choosing the branch on rational snapshots, where comparison is decidable |
