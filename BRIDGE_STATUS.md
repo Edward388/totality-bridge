@@ -98,6 +98,13 @@ statement X of a transferred theorem `Classical3 → X`: X is then proved in the
 no axioms) and the bridged proof is kept as a cross-check. Order: theorems that open items of the
 chain's windows would use come first.
 
+All three transferred statements `Classical3 → X` (`sqrt_exists`, `sqrt_two_chain`, `cx_sqrt_exists`) are now
+native (2026-12-06). The remaining bridged theorems are correspondences, plus `classical3` itself. Among them
+`cop_coprime` / `coprime_cop` speak only of ℕ, but through `Nat.Coprime a b = (Nat.gcd a b = 1)`; `Nat.gcd` is
+defined by well-founded recursion and already its unfolding lemma `Nat.gcd.eq_def` depends on `Quot.sound`
+in Lean core, so these two stay bridged as well (the chain's own gcd, `LibGcdF.gcd` with `gcd_spec`, is
+native).
+
 | # | bridged theorem (X) | open items that would use it | native route |
 |---|---|---|---|
 | 1 | `sqrt_exists` (square root of a nonnegative chain real) — **done, switched**: `sqrt_exists` is now native (= chain `LibCRSqrt.cr_sqrt`, 2026-12-06; rational inputs: `rat_sqrt_native`). Agreement checked: `sqrt_roots_agree` (native: any two nonnegative roots are ≈) and `sqrt_root_eq_real_sqrt` / `crSqrt_eq_real_sqrt` (the chain root maps to `Real.sqrt`). The Mathlib proof stays as `sqrt_exists_mathlib` [bridged-reference] | window 4 G3076–G3077 (π/2 as a chain real, cos² + sin² = 1 in the limit: norms √(x² + y²)); window 3 G35b (CxRing, \|u\| = 1 on SU(2)); window 1 P1i-b (b4) (f(r) = c·r^μ on positive Cauchy reals) | bisection with explicit modulus on [0, 1 + x] (lib/IVTBound `ivt_root`, lib/CsRootApprox pattern), y_n² − x → 0 by `CsTailBound`-style tails; NonNeg (not RPos) input handled by the monotone square on rationals |
