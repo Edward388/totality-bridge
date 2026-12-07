@@ -18,10 +18,10 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 <!-- COUNTS (tools/status.py) -->
 | kind | where | theorems |
 |---|---|---|
-| bridged | Bridge/ (proof goes through Mathlib) | 40 |
+| bridged | Bridge/ (proof goes through Mathlib) | 39 |
 | bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
-| native | Bridge/ (no axioms) | 17 |
-| of which converted bridged -> native | Bridge/ | 8 |
+| native | Bridge/ (no axioms) | 19 |
+| of which converted bridged -> native | Bridge/ | 9 |
 | native | chain/ (copies of the chain modules used here) | 599 |
 
 | file | theorem | tag | axioms |
@@ -51,7 +51,8 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_add` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_mul` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_neg` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.absN_neg` | native | none |
+| Bridge/Rat.lean | `Bridge.toRat_neg` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_zero` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_one` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.nn_iff` | bridged | propext, Quot.sound |

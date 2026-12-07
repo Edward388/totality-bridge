@@ -81,13 +81,23 @@ theorem toRat_mul (x y : Q) : toRat (ratR.mul x y) = toRat x * toRat y := by
   push_cast
   rw [div_mul_div_comm]
 
-/-- [bridged] -/
+/-- [native] |−n| = |n| for the chain's absolute value. -/
+theorem absN_neg : ∀ n : ℤ, absN (-n) = absN n
+  | .ofNat 0 => rfl
+  | .ofNat (_ + 1) => rfl
+  | .negSucc _ => rfl
+
+/-- The reduced fraction (−num, den) of x, written directly. -/
+def negRaw (x : Q) : Q := ⟨-x.num, x.den, x.den_pos, (absN_neg x.num).symm ▸ x.red⟩
+
+/-- [native] Negation corresponds: the chain's `negQ x = normQ (−num) den` is the already reduced
+fraction (−num, den) (`self_norm`), and core's `Rat.neg` is (−num, den). (Formerly bridged: the proof
+went through `toRat_normQ`, `push_cast` and `neg_div`.) -/
 theorem toRat_neg (x : Q) : toRat (ratR.neg x) = - toRat x := by
-  show toRat (negQ x) = _
-  unfold negQ
-  rw [toRat_normQ, toRat_eq_div x]
-  push_cast
-  rw [neg_div]
+  have e : negQ x = negRaw x := (self_norm (negRaw x)).symm
+  show toRat (negQ x) = Rat.neg (toRat x)
+  rw [e]
+  rfl
 
 /-- [bridged] -/
 theorem toRat_zero : toRat ratR.zero = 0 := by
@@ -152,6 +162,7 @@ end Bridge
 #print axioms Bridge.toRat_normQ
 #print axioms Bridge.toRat_add
 #print axioms Bridge.toRat_mul
+#print axioms Bridge.absN_neg
 #print axioms Bridge.toRat_neg
 #print axioms Bridge.toRat_zero
 #print axioms Bridge.toRat_one
