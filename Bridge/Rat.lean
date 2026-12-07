@@ -15,6 +15,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Hom.Ring
 import lib.RatField
+import lib.NatGcdCore
 
 namespace Bridge
 open LibRat
@@ -22,26 +23,29 @@ open LibRat
 /-- [native] The chain's absolute value is `Int.natAbs`. -/
 theorem absN_eq (n : ℤ) : absN n = n.natAbs := by cases n <;> rfl
 
-/-- [bridged] The chain's coprimality gives `Nat.Coprime`. -/
+/-- [native] The chain's coprimality gives `Nat.Coprime` (core's `Nat.gcd` through the chain's
+Euclid, lib/NatGcdCore). (Formerly bridged: core's `Nat.gcd_dvd_left` depends on propext, Quot.sound.) -/
 theorem cop_coprime {a b : ℕ} (h : Cop a b) : Nat.Coprime a b :=
-  h (Nat.gcd a b) (Nat.gcd_dvd_left a b) (Nat.gcd_dvd_right a b)
+  LibNatGcdCore.coprime_of_cop h
 
-/-- [bridged] `Nat.Coprime` gives the chain's coprimality. -/
-theorem coprime_cop {a b : ℕ} (h : Nat.Coprime a b) : Cop a b := fun _ h1 h2 =>
-  Nat.dvd_one.mp (h ▸ Nat.dvd_gcd h1 h2)
+/-- [native] `Nat.Coprime` gives the chain's coprimality (lib/NatGcdCore). (Formerly bridged:
+core's `Nat.dvd_gcd`, `Nat.dvd_one` depend on propext, Quot.sound.) -/
+theorem coprime_cop {a b : ℕ} (h : Nat.Coprime a b) : Cop a b :=
+  LibNatGcdCore.cop_of_coprime h
 
 /-- The chain's reduced fraction as a Mathlib rational (same numerator and denominator). -/
 def toRat (x : Q) : ℚ :=
-  ⟨x.num, x.den, Nat.pos_iff_ne_zero.mp x.den_pos, by rw [← absN_eq]; exact cop_coprime x.red⟩
+  ⟨x.num, x.den, fun h => Nat.lt_irrefl 0 (h ▸ x.den_pos), (absN_eq x.num) ▸ cop_coprime x.red⟩
 
 /-- A Mathlib rational as the chain's reduced fraction. -/
 def ofRat (r : ℚ) : Q :=
-  ⟨r.num, r.den, r.pos, by rw [absN_eq]; exact coprime_cop r.reduced⟩
+  ⟨r.num, r.den, r.pos, (absN_eq r.num).symm ▸ coprime_cop r.reduced⟩
 
-/-- [bridged] -/
+/-- [native] (Formerly bridged: `toRat`/`ofRat` carried core's propext-using `Nat.gcd` lemmas in their
+proof fields; now built with lib/NatGcdCore.) -/
 theorem toRat_ofRat (r : ℚ) : toRat (ofRat r) = r := rfl
 
-/-- [bridged] -/
+/-- [native] (Formerly bridged, as `toRat_ofRat`.) -/
 theorem ofRat_toRat (x : Q) : ofRat (toRat x) = x := rfl
 
 /-- [bridged] -/
@@ -109,7 +113,7 @@ theorem le_iff (x y : Q) : LibGron.le ratR ratPos x y ↔ toRat x ≤ toRat y :=
   show ratPos.nn (ratR.add y (ratR.neg x)) ↔ _
   rw [nn_iff, toRat_add, toRat_neg, ← sub_eq_add_neg, sub_nonneg]
 
-/-- [bridged] -/
+/-- [native] (Formerly bridged, as `toRat_ofRat`.) -/
 theorem toRat_injective : Function.Injective toRat := fun x y h => by
   rw [← ofRat_toRat x, h, ofRat_toRat]
 

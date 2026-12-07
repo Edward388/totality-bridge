@@ -18,11 +18,11 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 <!-- COUNTS (tools/status.py) -->
 | kind | where | theorems |
 |---|---|---|
-| bridged | Bridge/ (proof goes through Mathlib) | 45 |
+| bridged | Bridge/ (proof goes through Mathlib) | 40 |
 | bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
-| native | Bridge/ (no axioms) | 12 |
-| of which converted bridged -> native | Bridge/ | 3 |
-| native | chain/ (copies of the chain modules used here) | 579 |
+| native | Bridge/ (no axioms) | 17 |
+| of which converted bridged -> native | Bridge/ | 8 |
+| native | chain/ (copies of the chain modules used here) | 599 |
 
 | file | theorem | tag | axioms |
 |---|---|---|---|
@@ -43,10 +43,10 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/NatInt.lean | `Bridge.int_le_eq` | native | none |
 | Bridge/Principles.lean | `Bridge.classical3` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.absN_eq` | native | none |
-| Bridge/Rat.lean | `Bridge.cop_coprime` | bridged | propext, Quot.sound |
-| Bridge/Rat.lean | `Bridge.coprime_cop` | bridged | propext, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_ofRat` | bridged | propext, Quot.sound |
-| Bridge/Rat.lean | `Bridge.ofRat_toRat` | bridged | propext, Quot.sound |
+| Bridge/Rat.lean | `Bridge.cop_coprime` | native (formerly bridged) | none |
+| Bridge/Rat.lean | `Bridge.coprime_cop` | native (formerly bridged) | none |
+| Bridge/Rat.lean | `Bridge.toRat_ofRat` | native (formerly bridged) | none |
+| Bridge/Rat.lean | `Bridge.ofRat_toRat` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_eq_div` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_add` | bridged | propext, Classical.choice, Quot.sound |
@@ -56,7 +56,7 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/Rat.lean | `Bridge.toRat_one` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.nn_iff` | bridged | propext, Quot.sound |
 | Bridge/Rat.lean | `Bridge.le_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_injective` | bridged | propext, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_injective` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.rat_corr` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.toRat_sub` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.posE_iff` | bridged | propext, Classical.choice, Quot.sound |
