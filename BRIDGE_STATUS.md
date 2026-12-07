@@ -3,7 +3,7 @@
 <!-- HEAD (tools/status.py) -->
 Both, not one. The chain fixes no logical principle at its base. Excluded middle, choice and the rest enter as hypotheses ("C → X"), each with its derivation listed in AXIOM_SOURCES. Constructive work uses the chain as it is; classical work supplies the principles it needs. Contributions of both kinds are accepted and recorded as such.
 
-Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from Mathlib's definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions"; every theorem whose statement stays on the chain's side can be made native.
+Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib (and, for some rational-number operations, Lean's core library) builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from these definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions" or "axioms from Lean core definitions"; every theorem whose statement stays on the chain's side can be made native.
 <!-- /HEAD -->
 
 
@@ -26,7 +26,8 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | kind | where | theorems |
 |---|---|---|
 | bridged | Bridge/ (proof goes through Mathlib) | 38 |
-| of which: axioms from Mathlib's definitions | Bridge/ (the statement already mentions definitions built with axioms) | 37 |
+| of which: axioms from Mathlib's definitions | Bridge/ (the statement mentions Mathlib definitions built with axioms) | 26 |
+| of which: axioms from Lean core definitions | Bridge/ (the statement mentions Lean core (Init.*) definitions of ℚ built with axioms) | 11 |
 | of which: can be made native | Bridge/ (statement axiom-free; the axioms come from the proof) | 0 |
 | of which: the principles C themselves | Bridge/ (`classical3`: Lean's axioms give C by construction) | 1 |
 | bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
@@ -56,18 +57,18 @@ Constants of the statement that carry axioms (module in brackets; `Init.*` is Le
 | `Bridge.toCxQ_bij` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCxQ` [Bridge.Complex] |
 | `Bridge.cx_corr` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instAdd` [Mathlib.Basic.Complex.Basic], `Complex.instMul` [Mathlib.Basic.Complex.Basic], `Complex.instNeg` [Mathlib.Basic.Complex.Basic], `Complex.instZero` [Mathlib.Basic.Complex.Basic], `Complex.instOne` [Mathlib.Basic.Complex.Basic], `Complex.I` [Mathlib.Basic.Complex.Basic] |
 | `Bridge.classical3` | principle C itself | none | — |
-| `Bridge.toRat_eq_div` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_normQ` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_add` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_mul` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instMul` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_zero` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_one` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
-| `Bridge.nn_iff` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
-| `Bridge.rat_corr` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic], `Rat.instMul` [Init.Data.Rat.Basic], `Rat.instOfNat` [Init.Data.Rat.Basic] |
-| `Bridge.toRat_sub` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instSub` [Init.Data.Rat.Basic] |
-| `Bridge.posE_iff` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_eq_div` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_normQ` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_add` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_mul` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instMul` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_zero` | axioms from Lean core definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_one` | axioms from Lean core definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.nn_iff` | axioms from Lean core definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.rat_corr` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic], `Rat.instMul` [Init.Data.Rat.Basic], `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_sub` | axioms from Lean core definitions | Classical.choice, Quot.sound, propext | `Rat.instSub` [Init.Data.Rat.Basic] |
+| `Bridge.posE_iff` | axioms from Lean core definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
 | `Bridge.close_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs], `Rat.instSub` [Init.Data.Rat.Basic] |
-| `Bridge.posE_ofRat` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.posE_ofRat` | axioms from Lean core definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
 | `Bridge.isCau_of` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `IsCauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs] |
 | `Bridge.cauchy_of` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `IsCauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs] |
 | `Bridge.seqOf_ofCau` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `CauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs], `Bridge.seqOf` [Bridge.Real], `Bridge.ofCau` [Bridge.Real] |
@@ -106,15 +107,15 @@ Constants of the statement that carry axioms (module in brackets; `Init.*` is Le
 | Bridge/Rat.lean | `Bridge.coprime_cop` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_ofRat` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.ofRat_toRat` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.toRat_eq_div` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_add` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_mul` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_eq_div` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_add` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_mul` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.absN_neg` | native | none |
 | Bridge/Rat.lean | `Bridge.toRat_neg` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.toRat_zero` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_one` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.nn_iff` | bridged (axioms from Mathlib's definitions) | propext, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_zero` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_one` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.nn_iff` | bridged (axioms from Lean core definitions) | propext, Quot.sound |
 | Bridge/Rat.lean | `Bridge.pz_contra` | native | none |
 | Bridge/Rat.lean | `Bridge.pz_sum_zero` | native | none |
 | Bridge/Rat.lean | `Bridge.pz_den` | native | none |
@@ -126,11 +127,11 @@ Constants of the statement that carry axioms (module in brackets; `Init.*` is Le
 | Bridge/Rat.lean | `Bridge.blt_false` | native | none |
 | Bridge/Rat.lean | `Bridge.le_iff` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_injective` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.rat_corr` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toRat_sub` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.posE_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.rat_corr` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toRat_sub` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.posE_iff` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.close_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.posE_ofRat` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.posE_ofRat` | bridged (axioms from Lean core definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.isCau_of` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.cauchy_of` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.seqOf_ofCau` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |

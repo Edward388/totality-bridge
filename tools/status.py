@@ -9,8 +9,9 @@ Runs `lake env lean` on every Bridge/*.lean file and every chain/ file it uses, 
   (a [native] docstring containing "Formerly bridged" counts as converted bridged -> native)
 Each [bridged] theorem is then split by the source of its axioms: tools/statement_axioms_head.lean
 (`#statement_axioms T`) collects the axioms of the constants in T's statement alone. If they are not
-empty, T inherits them from the definitions it mentions (Mathlib's ℝ, ℂ, Lean core's ℚ instances, ...)
-and no proof can remove them: "axioms from Mathlib's definitions". If they are empty, the axioms come
+empty, T inherits them from the definitions it mentions and no proof can remove them: "axioms from Mathlib's definitions"
+if one of those constants is Mathlib's (ℝ, ℂ, CauSeq, ...), else "axioms from Lean core definitions"
+(Lean core's ℚ instances, Init.*). If they are empty, the axioms come
 from T's proof only: "can be made native" (a native target), except the principles C themselves.
 Writes the two head paragraphs (HEAD markers, top of BRIDGE_STATUS.md and README.md) and the counts,
 the split and the list of native targets (COUNTS markers). Exit code 1 on a mismatch.
@@ -20,8 +21,9 @@ import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = """Both, not one. The chain fixes no logical principle at its base. Excluded middle, choice and the rest enter as hypotheses ("C → X"), each with its derivation listed in AXIOM_SOURCES. Constructive work uses the chain as it is; classical work supplies the principles it needs. Contributions of both kinds are accepted and recorded as such.
 
-Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from Mathlib's definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions"; every theorem whose statement stays on the chain's side can be made native."""
+Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib (and, for some rational-number operations, Lean's core library) builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from these definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions" or "axioms from Lean core definitions"; every theorem whose statement stays on the chain's side can be made native."""
 FROM_DEFS = "axioms from Mathlib's definitions"
+FROM_CORE = "axioms from Lean core definitions"
 CAN_NATIVE = 'can be made native'
 # theorems that are the principles C themselves (their statement is the hypothesis C; Lean's axioms by construction)
 PRINCIPLES = {'Bridge.classical3'}
@@ -124,14 +126,21 @@ def main():
     sa = statement_axioms([n for f, n, t, a in rows if t == 'bridged'])
     split = {}
     for n, (ax, src) in sa.items():
-        split[n] = FROM_DEFS if ax else ('principle C itself' if n in PRINCIPLES else CAN_NATIVE)
+        if ax:
+            # Mathlib if any statement constant with axioms is Mathlib's, else Lean core (Init.*)
+            mods = [c.split('@', 1)[1] for c in src if '@' in c]
+            split[n] = FROM_DEFS if any(m.startswith('Mathlib') for m in mods) else FROM_CORE
+        else:
+            split[n] = 'principle C itself' if n in PRINCIPLES else CAN_NATIVE
     n_defs = sum(1 for v in split.values() if v == FROM_DEFS)
+    n_core = sum(1 for v in split.values() if v == FROM_CORE)
     n_can = sum(1 for v in split.values() if v == CAN_NATIVE)
     n_pr = sum(1 for v in split.values() if v == 'principle C itself')
     lines = ['<!-- COUNTS (tools/status.py) -->',
              '| kind | where | theorems |', '|---|---|---|',
              f'| bridged | Bridge/ (proof goes through Mathlib) | {nb} |',
-             f'| of which: {FROM_DEFS} | Bridge/ (the statement already mentions definitions built with axioms) | {n_defs} |',
+             f'| of which: {FROM_DEFS} | Bridge/ (the statement mentions Mathlib definitions built with axioms) | {n_defs} |',
+             f'| of which: {FROM_CORE} | Bridge/ (the statement mentions Lean core (Init.*) definitions of ℚ built with axioms) | {n_core} |',
              f'| of which: {CAN_NATIVE} | Bridge/ (statement axiom-free; the axioms come from the proof) | {n_can} |',
              f'| of which: the principles C themselves | Bridge/ (`classical3`: Lean\'s axioms give C by construction) | {n_pr} |',
              f'| bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | {nr} |',
@@ -160,7 +169,7 @@ def main():
     open(p, 'w', encoding='utf-8').write(s)
     put_head(p, '# BRIDGE_STATUS')
     put_head(os.path.join(ROOT, 'README.md'), '# Totality-bridge')
-    print(f'split of bridged: {FROM_DEFS} {n_defs}, {CAN_NATIVE} {n_can}, principles {n_pr}')
+    print(f'split of bridged: {FROM_DEFS} {n_defs}, {FROM_CORE} {n_core}, {CAN_NATIVE} {n_can}, principles {n_pr}')
     print(f'bridged {nb}, bridged-reference {nr}, native {nn} (converted {nc}) (Bridge/), native {chain_native} (chain/)')
     for b in bad:
         print('MISMATCH', b)
