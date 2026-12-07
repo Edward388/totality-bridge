@@ -18,11 +18,11 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 <!-- COUNTS (tools/status.py) -->
 | kind | where | theorems |
 |---|---|---|
-| bridged | Bridge/ (proof goes through Mathlib) | 39 |
+| bridged | Bridge/ (proof goes through Mathlib) | 38 |
 | bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
-| native | Bridge/ (no axioms) | 19 |
-| of which converted bridged -> native | Bridge/ | 9 |
-| native | chain/ (copies of the chain modules used here) | 599 |
+| native | Bridge/ (no axioms) | 29 |
+| of which converted bridged -> native | Bridge/ | 10 |
+| native | chain/ (copies of the chain modules used here) | 608 |
 
 | file | theorem | tag | axioms |
 |---|---|---|---|
@@ -56,7 +56,16 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/Rat.lean | `Bridge.toRat_zero` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.toRat_one` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.nn_iff` | bridged | propext, Quot.sound |
-| Bridge/Rat.lean | `Bridge.le_iff` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.pz_contra` | native | none |
+| Bridge/Rat.lean | `Bridge.pz_sum_zero` | native | none |
+| Bridge/Rat.lean | `Bridge.pz_den` | native | none |
+| Bridge/Rat.lean | `Bridge.dec_le_true` | native | none |
+| Bridge/Rat.lean | `Bridge.dec_lt_true` | native | none |
+| Bridge/Rat.lean | `Bridge.dec_lt_false` | native | none |
+| Bridge/Rat.lean | `Bridge.pz_of_cross` | native | none |
+| Bridge/Rat.lean | `Bridge.chain_le_cross` | native | none |
+| Bridge/Rat.lean | `Bridge.blt_false` | native | none |
+| Bridge/Rat.lean | `Bridge.le_iff` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_injective` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.rat_corr` | bridged | propext, Classical.choice, Quot.sound |
 | Bridge/Real.lean | `Bridge.toRat_sub` | bridged | propext, Classical.choice, Quot.sound |
