@@ -1,5 +1,12 @@
 # Totality-bridge
 
+<!-- HEAD (tools/status.py) -->
+Both, not one. The chain fixes no logical principle at its base. Excluded middle, choice and the rest enter as hypotheses ("C → X"), each with its derivation listed in AXIOM_SOURCES. Constructive work uses the chain as it is; classical work supplies the principles it needs. Contributions of both kinds are accepted and recorded as such.
+
+Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from Mathlib's definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions"; every theorem whose statement stays on the chain's side can be made native.
+<!-- /HEAD -->
+
+
 The dependency chain of The Totality Theorem is written in Lean 4 core only: its library
 (`lib_shared`, here in `chain/`) never imports Mathlib, and its theorems use no axioms.
 This repository imports **both** the chain and [Mathlib](https://github.com/leanprover-community/mathlib4)

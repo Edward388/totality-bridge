@@ -1,5 +1,12 @@
 # BRIDGE_STATUS
 
+<!-- HEAD (tools/status.py) -->
+Both, not one. The chain fixes no logical principle at its base. Excluded middle, choice and the rest enter as hypotheses ("C → X"), each with its derivation listed in AXIOM_SOURCES. Constructive work uses the chain as it is; classical work supplies the principles it needs. Contributions of both kinds are accepted and recorded as such.
+
+Why some bridged theorems stay bridged. The chain's rationals (LibRat.Q), reals (realQ, rational Cauchy sequences) and complex numbers (complexQ) are built and used with no axioms. Mathlib builds ℚ, ℝ and ℂ on Lean's standard axioms (propext, Classical.choice, Quot.sound). A correspondence theorem mentions both sides, so it inherits those axioms from Mathlib's definitions, however it is proved. Such theorems are marked "axioms from Mathlib's definitions"; every theorem whose statement stays on the chain's side can be made native.
+<!-- /HEAD -->
+
+
 Every theorem of `Bridge/` carries a tag, the first word of its docstring:
 
 - **native**: proved without Mathlib's proofs; `#print axioms` prints "does not depend on any axioms".
@@ -19,43 +26,95 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | kind | where | theorems |
 |---|---|---|
 | bridged | Bridge/ (proof goes through Mathlib) | 38 |
+| of which: axioms from Mathlib's definitions | Bridge/ (the statement already mentions definitions built with axioms) | 37 |
+| of which: can be made native | Bridge/ (statement axiom-free; the axioms come from the proof) | 0 |
+| of which: the principles C themselves | Bridge/ (`classical3`: Lean's axioms give C by construction) | 1 |
 | bridged-reference | Bridge/ (Mathlib proof kept only as a cross-check of a native theorem) | 5 |
 | native | Bridge/ (no axioms) | 29 |
 | of which converted bridged -> native | Bridge/ | 10 |
 | native | chain/ (copies of the chain modules used here) | 608 |
 
+### Native targets (can be made native)
+
+- none: every bridged theorem whose statement stays on the chain's side has been made native.
+
+### Where the axioms of the bridged theorems come from
+
+Constants of the statement that carry axioms (module in brackets; `Init.*` is Lean core, `Mathlib.*` Mathlib):
+
+| theorem | split | statement axioms | from (constant [module]) |
+|---|---|---|---|
+| `Bridge.cx_eqv_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex] |
+| `Bridge.toCx_add` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instAdd` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_mul` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instMul` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_neg` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instNeg` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_zero` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instZero` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_one` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instOne` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_I` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.I` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_conj` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instCommSemiring` [Mathlib.Basic.Complex.Basic], `starRingEnd` [Mathlib.Algebra.Star.Basic], `Complex.instStarRing` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.toCx_surj` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex] |
+| `Bridge.toCxQ_bij` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCxQ` [Bridge.Complex] |
+| `Bridge.cx_corr` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Complex` [Mathlib.Basic.Complex.Basic], `Bridge.toCx` [Bridge.Complex], `Complex.instAdd` [Mathlib.Basic.Complex.Basic], `Complex.instMul` [Mathlib.Basic.Complex.Basic], `Complex.instNeg` [Mathlib.Basic.Complex.Basic], `Complex.instZero` [Mathlib.Basic.Complex.Basic], `Complex.instOne` [Mathlib.Basic.Complex.Basic], `Complex.I` [Mathlib.Basic.Complex.Basic] |
+| `Bridge.classical3` | principle C itself | none | — |
+| `Bridge.toRat_eq_div` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_normQ` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instDiv` [Init.Data.Rat.Basic], `Rat.instIntCast` [Init.Data.Rat.Basic], `Rat.instNatCast` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_add` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_mul` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instMul` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_zero` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_one` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.nn_iff` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.rat_corr` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instAdd` [Init.Data.Rat.Basic], `Rat.instMul` [Init.Data.Rat.Basic], `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.toRat_sub` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Rat.instSub` [Init.Data.Rat.Basic] |
+| `Bridge.posE_iff` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.close_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs], `Rat.instSub` [Init.Data.Rat.Basic] |
+| `Bridge.posE_ofRat` | axioms from Mathlib's definitions | Quot.sound, propext | `Rat.instOfNat` [Init.Data.Rat.Basic] |
+| `Bridge.isCau_of` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `IsCauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs] |
+| `Bridge.cauchy_of` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `IsCauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs] |
+| `Bridge.seqOf_ofCau` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `CauSeq` [Mathlib.Algebra.Order.CauSeq.Basic], `Rat.instField` [Mathlib.Algebra.Field.Rat], `Rat.linearOrder` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.instIsStrictOrderedRing` [Mathlib.Algebra.Order.Ring.Rat], `DivisionRing.toRing` [Mathlib.Algebra.Field.Defs], `Rat.instDivisionRing` [Mathlib.Algebra.Field.Rat], `abs` [Mathlib.Algebra.Order.Group.Unbundled.Abs], `Rat.instLattice` [Mathlib.Algebra.Order.Ring.Unbundled.Rat], `Rat.addGroup` [Mathlib.Data.Rat.Defs], `Bridge.seqOf` [Bridge.Real], `Bridge.ofCau` [Bridge.Real] |
+| `Bridge.eqv_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real] |
+| `Bridge.toReal_add` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instAdd` [Mathlib.Basic.Real.Basic] |
+| `Bridge.toReal_mul` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instMul` [Mathlib.Basic.Real.Basic] |
+| `Bridge.toReal_neg` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instNeg` [Mathlib.Basic.Real.Basic] |
+| `Bridge.toReal_zero` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instZero` [Mathlib.Basic.Real.Basic] |
+| `Bridge.toReal_one` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instOne` [Mathlib.Basic.Real.Basic] |
+| `Bridge.toReal_surj` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real] |
+| `Bridge.rpos_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Real.instLT` [Mathlib.Basic.Real.Basic], `Real.instZero` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real] |
+| `Bridge.nonneg_iff` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Real.instLE` [Mathlib.Basic.Real.Basic], `Real.instZero` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real] |
+| `Bridge.toRealQ_bij` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toRealQ` [Bridge.Real] |
+| `Bridge.real_corr` | axioms from Mathlib's definitions | Classical.choice, Quot.sound, propext | `Real` [Mathlib.Basic.Real.Basic], `Bridge.toReal` [Bridge.Real], `Real.instAdd` [Mathlib.Basic.Real.Basic], `Real.instMul` [Mathlib.Basic.Real.Basic], `Real.instNeg` [Mathlib.Basic.Real.Basic], `Real.instZero` [Mathlib.Basic.Real.Basic], `Real.instOne` [Mathlib.Basic.Real.Basic], `Real.instLT` [Mathlib.Basic.Real.Basic], `Real.instLE` [Mathlib.Basic.Real.Basic] |
+
 | file | theorem | tag | axioms |
 |---|---|---|---|
-| Bridge/Complex.lean | `Bridge.cx_eqv_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_add` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_mul` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_neg` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_zero` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_one` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_I` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_conj` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCx_surj` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.toCxQ_bij` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Complex.lean | `Bridge.cx_corr` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.cx_eqv_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_add` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_mul` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_neg` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_zero` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_one` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_I` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_conj` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCx_surj` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.toCxQ_bij` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Complex.lean | `Bridge.cx_corr` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/NatInt.lean | `Bridge.natS_eq` | native | none |
 | Bridge/NatInt.lean | `Bridge.intR_eq` | native | none |
 | Bridge/NatInt.lean | `Bridge.nat_le_eq` | native | none |
 | Bridge/NatInt.lean | `Bridge.int_le_eq` | native | none |
-| Bridge/Principles.lean | `Bridge.classical3` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Principles.lean | `Bridge.classical3` | bridged (principle C itself) | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.absN_eq` | native | none |
 | Bridge/Rat.lean | `Bridge.cop_coprime` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.coprime_cop` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_ofRat` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.ofRat_toRat` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.toRat_eq_div` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_add` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_mul` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_eq_div` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_normQ` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_add` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_mul` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Rat.lean | `Bridge.absN_neg` | native | none |
 | Bridge/Rat.lean | `Bridge.toRat_neg` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.toRat_zero` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.toRat_one` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Rat.lean | `Bridge.nn_iff` | bridged | propext, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_zero` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.toRat_one` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.nn_iff` | bridged (axioms from Mathlib's definitions) | propext, Quot.sound |
 | Bridge/Rat.lean | `Bridge.pz_contra` | native | none |
 | Bridge/Rat.lean | `Bridge.pz_sum_zero` | native | none |
 | Bridge/Rat.lean | `Bridge.pz_den` | native | none |
@@ -67,25 +126,25 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 | Bridge/Rat.lean | `Bridge.blt_false` | native | none |
 | Bridge/Rat.lean | `Bridge.le_iff` | native (formerly bridged) | none |
 | Bridge/Rat.lean | `Bridge.toRat_injective` | native (formerly bridged) | none |
-| Bridge/Rat.lean | `Bridge.rat_corr` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toRat_sub` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.posE_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.close_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.posE_ofRat` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.isCau_of` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.cauchy_of` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.seqOf_ofCau` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.eqv_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_add` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_mul` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_neg` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_zero` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_one` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toReal_surj` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.rpos_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.nonneg_iff` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.toRealQ_bij` | bridged | propext, Classical.choice, Quot.sound |
-| Bridge/Real.lean | `Bridge.real_corr` | bridged | propext, Classical.choice, Quot.sound |
+| Bridge/Rat.lean | `Bridge.rat_corr` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toRat_sub` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.posE_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.close_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.posE_ofRat` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.isCau_of` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.cauchy_of` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.seqOf_ofCau` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.eqv_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_add` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_mul` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_neg` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_zero` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_one` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toReal_surj` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.rpos_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.nonneg_iff` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.toRealQ_bij` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
+| Bridge/Real.lean | `Bridge.real_corr` | bridged (axioms from Mathlib's definitions) | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_exists_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.cx_sqrt_exists_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
 | Bridge/Transfer.lean | `Bridge.sqrt_two_mathlib` | bridged-reference | propext, Classical.choice, Quot.sound |
@@ -102,18 +161,21 @@ Tags: **[bridged]** = proof goes through Mathlib and the chain has no native pro
 
 ## Order for replacing bridged theorems with native ones
 
-The correspondence theorems (`toRat_*`, `toReal_*`, `toCx_*`, `eqv_iff`, `*_corr`, …) mention Mathlib's
-ℚ, ℝ, ℂ in their statements, so they stay bridged by nature. What can become native is the chain-side
-statement X of a transferred theorem `Classical3 → X`: X is then proved in the chain (Lean core only,
-no axioms) and the bridged proof is kept as a cross-check. Order: theorems that open items of the
-chain's windows would use come first.
+Each bridged theorem is split by `tools/status.py` (table above): if the constants of its statement
+already carry axioms (Mathlib's `Real`, `Complex`, `CauSeq`, `abs`, Lean core's `Rat.instAdd`,
+`Rat.instOfNat`, ...), the theorem inherits them whatever its proof is ("axioms from Mathlib's
+definitions"); otherwise the axioms come from its proof only and it is a native target. Procedure for a
+target: replace the automatically generated lemmas the proof uses (`eq_def` unfoldings, `simp`,
+`decide`, `omega`, `push_cast`, Mathlib order lemmas) by hand proofs over the chain, check
+`#print axioms`, retag `[native]` with "Formerly bridged", rerun `status.py`.
 
-All three transferred statements `Classical3 → X` (`sqrt_exists`, `sqrt_two_chain`, `cx_sqrt_exists`) are now
-native (2026-12-06). The remaining bridged theorems are correspondences, plus `classical3` itself. Among them
-`cop_coprime` / `coprime_cop` speak only of ℕ, but through `Nat.Coprime a b = (Nat.gcd a b = 1)`; `Nat.gcd` is
-defined by well-founded recursion and already its unfolding lemma `Nat.gcd.eq_def` depends on `Quot.sound`
-in Lean core, so these two stay bridged as well (the chain's own gcd, `LibGcdF.gcd` with `gcd_spec`, is
-native).
+Done on 2026-12-06: the three transferred statements `Classical3 → X` (`sqrt_exists`, `sqrt_two_chain`,
+`cx_sqrt_exists`, table below), and the correspondences whose statements turned out axiom-free:
+`cop_coprime`, `coprime_cop` (core `Nat.gcd` is a fuel recursion `WellFounded.Nat.fix.go`; by induction on
+the fuel it is the chain's Euclid, chain lib/NatGcdCore, whereas core's own `Nat.gcd` lemmas, from
+`Nat.gcd.eq_def` on, use `Quot.sound`), then `toRat_ofRat`, `ofRat_toRat`, `toRat_injective` (the proof
+fields of `toRat`/`ofRat` rebuilt with them), `toRat_neg` (`negQ x` is the reduced fraction (−num, den)),
+`le_iff` (both orders are the cross-multiplication test; each branch of core's `Rat.blt` by hand).
 
 | # | bridged theorem (X) | open items that would use it | native route |
 |---|---|---|---|
